@@ -1,13 +1,16 @@
 // ---- EDIT THIS LIST TO ADD YOUR OWN PDFs ----
 //
 // For a FREE download:
-//   Put the PDF in /public/pdfs/ and set "file" to its path, leave "paymentLink" empty.
+//   Put the PDF in /public/pdfs/ and set "file" to its path, set price to "Free".
 //
-// For a PAID download (via Instamojo):
-//   Create the product on Instamojo, copy the payment link it gives you,
-//   and paste it into "paymentLink". The button will send buyers there to pay,
-//   and Instamojo delivers the file after payment - you don't need to put the
-//   PDF in this project at all for paid items.
+// For a PAID item:
+//   Set "price" to something like "₹99".
+//   - If "paymentLink" is empty, the button shows "Pay via UPI" and opens a QR
+//     code modal (powered by data/config.js) — buyer pays you directly and
+//     sends a screenshot on WhatsApp, no gateway needed.
+//   - Once you have a real checkout link — from Razorpay Payment Links OR
+//     Instamojo, either works the same way — paste it into "paymentLink" and
+//     the button automatically switches to "Buy & Get" with instant checkout.
 //
 // category must be "jobs" or "course"
 
