@@ -1,10 +1,16 @@
 // ---- FILL THESE IN WITH YOUR REAL DETAILS ----
-// This powers the "Pay via UPI" fallback modal that shows up automatically
-// for any paid item that doesn't have an Instamojo paymentLink yet.
+// Paid items no longer go through a UPI QR/claim flow — the "Buy" button
+// opens WhatsApp with a prefilled message instead. Fill in a real number.
 
-export const upiConfig = {
-  upiId: "yourname@upi",          // Your real UPI ID (e.g. from GPay/PhonePe/bank app)
-  payeeName: "Nandish J U",       // Name that shows in the UPI app during payment
-  whatsappNumber: "91XXXXXXXXXX", // Your WhatsApp number with country code, no + or spaces
+// ---- SITE BRANDING / COPY ----
+// Shown in the nav bar, hero, and footer. Edit freely.
+export const siteConfig = {
+  siteName: "QA Jobs with Prakruti",
+  tagline: "Helping freshers land their first QA & frontend job.",
+  contactEmail: "qajobswithprakruti@gmail.com", // Fill in your real support email
+  whatsappNumber: "918618752359", // TODO: your real WhatsApp number, no + or spaces — used for the "Buy" CTA on paid items
   instagramHandle: "qajobs_with_prakruti",
+  // Optional social-proof line under the hero, e.g. "🎓 500+ students helped so far".
+  // Leave "" to hide it — only put a real number here, don't fabricate one.
+  socialProofText: "",
 };

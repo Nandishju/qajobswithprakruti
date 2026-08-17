@@ -1,14 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { resources } from "../data/resources";
 import { testimonials } from "../data/testimonials";
-import { upiConfig } from "../data/config";
-import { jobs as jobLinks, lastUpdated } from "../data/jobs";
+import { siteConfig } from "../data/config";
 
 function DownloadIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M12 3v12" />
       <path d="M7 10l5 5 5-5" />
       <path d="M5 21h14" />
@@ -16,18 +22,78 @@ function DownloadIcon() {
   );
 }
 
+function DocIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+    </svg>
+  );
+}
+
 function CloseIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    >
       <path d="M18 6 6 18" />
       <path d="M6 6l12 12" />
     </svg>
   );
 }
 
+function EyeIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+function StarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7-5.4-4.7 7.1-.6L12 2.5Z" />
+    </svg>
+  );
+}
+
+function discountPercent(price, originalPrice) {
+  const p = Number(priceToAmount(price));
+  const o = Number(priceToAmount(originalPrice));
+  if (!o || o <= p) return 0;
+  return Math.round(((o - p) / o) * 100);
+}
+
 function priceToAmount(price) {
   const digits = (price || "").replace(/[^\d]/g, "");
   return digits || "0";
+}
+
+function buyWhatsappLink(item) {
+  const msg = encodeURIComponent(
+    `Hi! I'd like to buy "${item.title}" (${item.price}).`,
+  );
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${msg}`;
 }
 
 function triggerDownload(fileHref) {
@@ -39,134 +105,136 @@ function triggerDownload(fileHref) {
   document.body.removeChild(link);
 }
 
-function Ticket({ item, index, onRequestUpi }) {
+function Ticket({ item, index }) {
   const [tearing, setTearing] = useState(false);
-  const [paying, setPaying] = useState(false);
-  const isPaid = Boolean(item.price && item.price.trim().toLowerCase() !== "free");
-  const hasRazorpayCheckout = isPaid && Boolean(process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID);
-  const hasPaymentLink = isPaid && !hasRazorpayCheckout && Boolean(item.paymentLink);
-  const needsUpiFallback = isPaid && !hasRazorpayCheckout && !item.paymentLink;
-  const href = hasPaymentLink ? item.paymentLink : item.file;
 
-  async function payWithRazorpay() {
-    setPaying(true);
-    try {
-      const amount = priceToAmount(item.price);
-      const res = await fetch("/api/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount, title: item.title }),
-      });
-      const order = await res.json();
-      if (!res.ok) throw new Error(order.error || "Could not start checkout");
-
-      const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: order.amount,
-        currency: order.currency,
-        name: "QA Jobs with Prakruti",
-        description: item.title,
-        order_id: order.id,
-        handler: async function (response) {
-          const verifyRes = await fetch("/api/verify-payment", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(response),
-          });
-          const result = await verifyRes.json();
-          if (result.valid) {
-            triggerDownload(item.file);
-          } else {
-            alert("Payment verification failed. If money was deducted, contact us on WhatsApp with your payment ID.");
-          }
-          setPaying(false);
-        },
-        modal: {
-          ondismiss: function () {
-            setPaying(false);
-          },
-        },
-        config: {
-          display: {
-            blocks: {
-              upi_block: {
-                name: "Pay via UPI",
-                instruments: [{ method: "upi" }],
-              },
-            },
-            sequence: ["block.upi_block", "block.other"],
-            preferences: { show_default_blocks: true },
-          },
-        },
-        theme: { color: "#58A6FF" },
-      };
-
-      const rzp = new window.Razorpay(options);
-      rzp.open();
-    } catch (err) {
-      console.error(err);
-      alert("Something went wrong starting checkout. Please try again.");
-      setPaying(false);
-    }
-  }
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const isPaid = Boolean(
+    item.price && item.price.trim().toLowerCase() !== "free",
+  );
+  const href = isPaid ? buyWhatsappLink(item) : item.file;
 
   function handleClick(e) {
+    if (isPaid) return; // let the WhatsApp link open normally
     e.preventDefault();
-    if (tearing || paying) return;
-
-    if (hasRazorpayCheckout) {
-      payWithRazorpay();
-      return;
-    }
-
-    if (needsUpiFallback) {
-      onRequestUpi(item);
-      return;
-    }
+    if (tearing) return;
 
     setTearing(true);
     setTimeout(() => {
-      if (hasPaymentLink) {
-        window.open(href, "_blank", "noopener,noreferrer");
-      } else {
-        triggerDownload(href);
-      }
+      triggerDownload(item.file);
       setTearing(false);
     }, 420);
   }
 
   function stubLabel() {
-    if (hasRazorpayCheckout) return paying ? "Opening..." : "Buy Now";
-    if (needsUpiFallback) return "Pay via UPI";
-    if (isPaid) return "Buy & Get";
+    if (isPaid) return "Message to Buy";
     return "Get PDF";
   }
 
+  const discount = discountPercent(item.price, item.originalPrice);
+
   return (
-    <div className="ticket" style={{ "--reveal-delay": `${Math.min(index, 5) * 0.06}s` }}>
-      <div className="ticket-main">
+    <div
+      className="ticket-v"
+      style={{ "--reveal-delay": `${Math.min(index, 5) * 0.06}s` }}
+    >
+      <div
+        className={`ticket-preview ${item.category === "course" ? "icon-violet" : "icon-blue"}`}
+      >
+        {item.thumbnail ? (
+          <img src={item.thumbnail} alt={`${item.title} preview`} />
+        ) : (
+          <div className="ticket-preview-placeholder">
+            <DocIcon />
+            <span>Preview coming soon</span>
+          </div>
+        )}
+        {discount > 0 && (
+          <span className="ticket-discount-badge">Save {discount}%</span>
+        )}
+        {item.isNew && <span className="ticket-new-badge">✦ New</span>}
+        {item.thumbnail && (
+          <button
+            type="button"
+            className="ticket-preview-btn"
+            onClick={() => setPreviewOpen(true)}
+          >
+            <EyeIcon /> Preview
+          </button>
+        )}
+      </div>
+      <div className="ticket-v-body">
+        {item.tags && item.tags.length > 0 && (
+          <div className="ticket-tags">
+            {item.tags.map((tag) => (
+              <span key={tag} className="ticket-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="ticket-title">{item.title}</div>
         <div className="ticket-desc">{item.description}</div>
-        <div className="ticket-meta">
-          PDF · {item.size}
-          <span className={`ticket-price${isPaid ? " paid" : ""}`}>{item.price}</span>
+        {item.rating && (
+          <div className="ticket-rating">
+            <StarIcon />
+            {item.rating.toFixed(1)}
+            {item.reviewCount ? (
+              <span className="ticket-review-count">
+                · {item.reviewCount} reviews
+              </span>
+            ) : null}
+          </div>
+        )}
+        <div className="ticket-pricing">
+          {item.originalPrice && discount > 0 && (
+            <span className="ticket-price-original">{item.originalPrice}</span>
+          )}
+          <span className={`ticket-price${isPaid ? " paid" : ""}`}>
+            {item.price}
+          </span>
         </div>
+        <div className="ticket-meta">PDF · {item.size}</div>
       </div>
       <a
-        className={`ticket-stub${tearing ? " tearing" : ""}`}
-        href={hasRazorpayCheckout ? undefined : href}
+        className={`ticket-v-btn${tearing ? " tearing" : ""}`}
+        href={href}
         onClick={handleClick}
+        target={isPaid ? "_blank" : undefined}
+        rel={isPaid ? "noopener noreferrer" : undefined}
       >
         <DownloadIcon />
         <span>{stubLabel()}</span>
       </a>
+
+      {previewOpen && (
+        <div className="lightbox-overlay" onClick={() => setPreviewOpen(false)}>
+          <button
+            className="lightbox-close"
+            onClick={() => setPreviewOpen(false)}
+            aria-label="Close preview"
+          >
+            <CloseIcon />
+          </button>
+          <img
+            className="lightbox-img"
+            src={item.thumbnail}
+            alt={`${item.title} full preview`}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
 
 function QuoteMark() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 22, height: 22 }}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      style={{ width: 22, height: 22 }}
+    >
       <path d="M7.17 6C4.87 8.06 3.5 10.8 3.5 14.03c0 3.2 2.06 5.47 4.6 5.47 2.3 0 3.9-1.7 3.9-3.85 0-2-1.4-3.5-3.2-3.5-.35 0-.7.05-.9.15.35-2 1.9-3.8 3.9-4.9L7.17 6Zm10 0c-2.3 2.06-3.67 4.8-3.67 8.03 0 3.2 2.06 5.47 4.6 5.47 2.3 0 3.9-1.7 3.9-3.85 0-2-1.4-3.5-3.2-3.5-.35 0-.7.05-.9.15.35-2 1.9-3.8 3.9-4.9L17.17 6Z" />
     </svg>
   );
@@ -187,39 +255,24 @@ function TestimonialCard({ item }) {
   );
 }
 
-
 function ArrowIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 15, height: 15 }}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ width: 15, height: 15 }}
+    >
       <path d="M7 17 17 7" />
       <path d="M7 7h10v10" />
     </svg>
   );
 }
 
-function JobLinkCard({ job, index }) {
-  return (
-    <a
-      className="job-card"
-      href={job.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ "--reveal-delay": `${Math.min(index, 6) * 0.05}s` }}
-    >
-      <div className="job-card-main">
-        <div className="job-title">{job.title}</div>
-        <div className="job-company">{job.company}</div>
-        <div className="job-location">{job.location}</div>
-      </div>
-      <div className="job-apply">
-        Apply <ArrowIcon />
-      </div>
-    </a>
-  );
-}
-
-
-function Section({ id, title, items, onRequestUpi }) {
+function Section({ id, title, items }) {
   return (
     <section className="group" data-cat={id}>
       <div className="group-head">
@@ -235,7 +288,7 @@ function Section({ id, title, items, onRequestUpi }) {
           </div>
         ) : (
           items.map((item, i) => (
-            <Ticket key={item.title} item={item} index={i} onRequestUpi={onRequestUpi} />
+            <Ticket key={item.title} item={item} index={i} />
           ))
         )}
       </div>
@@ -243,165 +296,103 @@ function Section({ id, title, items, onRequestUpi }) {
   );
 }
 
-function UpiModal({ item, onClose }) {
-  if (!item) return null;
-
-  const amount = priceToAmount(item.price);
-  const note = encodeURIComponent(item.title);
-  const upiLink = `upi://pay?pa=${encodeURIComponent(upiConfig.upiId)}&pn=${encodeURIComponent(
-    upiConfig.payeeName
-  )}&am=${amount}&cu=INR&tn=${note}`;
-  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
-    upiLink
-  )}`;
-  const whatsappMsg = encodeURIComponent(
-    `Hi! I paid ₹${amount} for "${item.title}" via UPI. Sharing payment screenshot here.`
-  );
-  const whatsappLink = `https://wa.me/${upiConfig.whatsappNumber}?text=${whatsappMsg}`;
-
+function CourseBanner() {
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">
-          <CloseIcon />
-        </button>
-        <div className="modal-eyebrow">Pay via UPI</div>
-        <h3 className="modal-title">{item.title}</h3>
-        <div className="modal-price">₹{amount}</div>
-
-        <img className="modal-qr" src={qrSrc} alt="UPI QR code" width={180} height={180} />
-
-        <a className="modal-upi-btn" href={upiLink}>
-          Open in UPI app
-        </a>
-
-        <p className="modal-steps">
-          1. Scan the QR or tap above to pay in GPay / PhonePe / Paytm
-          <br />
-          2. Screenshot the payment confirmation
-          <br />
-          3. Send it to WhatsApp below — you'll get the PDF right after
-        </p>
-
-        <a
-          className="modal-whatsapp-btn"
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Send payment proof on WhatsApp
-        </a>
+    <Link href="/playwright-course" className="course-banner">
+      <div className="course-banner-glow" />
+      <div className="course-banner-badge">🎭 New Batch Open</div>
+      <h2 className="course-banner-title">
+        Playwright with JavaScript — Live Project Course
+      </h2>
+      <p className="course-banner-sub">
+        6 weeks · Live every Saturday · Real end-to-end project · Interview prep
+        included
+      </p>
+      <div className="course-banner-cta">
+        Explore the course <ArrowIcon />
       </div>
-    </div>
+    </Link>
   );
 }
 
-function Banner({ onViewJobs }) {
+function TopNav({ onNav }) {
   return (
-    <div className="banner">
-      <div className="banner-pulse" />
-      <div className="banner-text">
-        <span className="banner-tag">New</span>
-        Fresh job links added every day — updated {lastUpdated}
+    <nav className="topnav">
+      <div className="topnav-brand">
+        <span className="topnav-avatar">
+          <img src="/avatar.jpg" alt={siteConfig.siteName} />
+        </span>
+        <span className="topnav-name">{siteConfig.siteName}</span>
       </div>
-      <button className="banner-btn" onClick={onViewJobs}>
-        View jobs <ArrowIcon />
-      </button>
-    </div>
+      <div className="topnav-links">
+        <button className="topnav-link" onClick={() => onNav("downloads")}>
+          Downloads
+        </button>
+        <Link className="topnav-link" href="/playwright-course">
+          Courses
+        </Link>
+        <button className="topnav-link" onClick={() => onNav("reviews")}>
+          Reviews
+        </button>
+        <a
+          className="topnav-cta"
+          href="https://www.instagram.com/qajobs_with_prakruti"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+      </div>
+    </nav>
   );
 }
 
 export default function Page() {
-  const [filter, setFilter] = useState("all");
-  const [upiItem, setUpiItem] = useState(null);
-
-  const jobs = resources.filter((r) => r.category === "jobs");
-  const course = resources.filter((r) => r.category === "course");
+  const SHOW_RESOURCES = false;
+  function onNav(target) {
+    setTimeout(() => {
+      const id = target === "reviews" ? "reviews-section" : "downloads-section";
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  }
 
   return (
     <>
       <div className="bg-texture" />
+      <TopNav onNav={onNav} />
       <div className="wrap">
         <header className="hero">
-          <div className="header-top">
-            <a
-              className="header-profile"
-              href="https://www.instagram.com/qajobs_with_prakruti"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="avatar">
-                {/* Replace /public/avatar.jpg with your Instagram DP */}
-                <img src="/avatar.jpg" alt="qajobs_with_prakruti" />
-              </span>
-              <span className="header-handle">@qajobs_with_prakruti</span>
-            </a>
+          <div className="eyebrow">
+            Free &amp; paid downloads · {resources.length} resources
           </div>
-          <div className="eyebrow">Free &amp; paid downloads</div>
           <h1>
-            Grab your <span>PDFs</span> — jobs, resumes &amp; course notes.
+            Grab your <span>PDFs</span> — resume templates &amp; course notes.
           </h1>
           <p>
-            Everything I share on Instagram, in one place. Free resources download
-            instantly, paid ones go through secure checkout.
+            Everything I share on Instagram, in one place. Free resources
+            download instantly, paid ones are a quick WhatsApp message away.
           </p>
+          {siteConfig.socialProofText && (
+            <div className="hero-social-proof">
+              {siteConfig.socialProofText}
+            </div>
+          )}
         </header>
 
-        <Banner onViewJobs={() => setFilter("dailyjobs")} />
+        <CourseBanner />
 
-        <nav className="tabs">
-          <button
-            className={`tab ${filter === "all" ? "active" : ""}`}
-            onClick={() => setFilter("all")}
-          >
-            All
-          </button>
-          <button
-            className={`tab ${filter === "jobs" ? "active" : ""}`}
-            onClick={() => setFilter("jobs")}
-          >
-            Jobs &amp; Resume Kit
-          </button>
-          <button
-            className={`tab ${filter === "course" ? "active" : ""}`}
-            onClick={() => setFilter("course")}
-          >
-            Frontend Course Notes
-          </button>
-          <button
-            className={`tab ${filter === "dailyjobs" ? "active" : ""}`}
-            onClick={() => setFilter("dailyjobs")}
-          >
-            Daily Job Links
-          </button>
-        </nav>
-
-        {(filter === "all" || filter === "jobs") && (
-          <Section id="jobs" title="Jobs & Resume Kit" items={jobs} onRequestUpi={setUpiItem} />
-        )}
-        {(filter === "all" || filter === "course") && (
-          <Section id="course" title="Frontend Course Notes" items={course} onRequestUpi={setUpiItem} />
+        <div id="downloads-section" />
+        {SHOW_RESOURCES && (
+          <Section
+            id="course"
+            title="Course Notes & Resources"
+            items={resources}
+          />
         )}
 
-        {filter === "dailyjobs" && (
-          <section className="group">
-            <div className="group-head">
-              <h2>Daily Job Links</h2>
-              <span className="group-count">Updated {lastUpdated}</span>
-            </div>
-            <div className="job-grid">
-              {jobLinks.length === 0 ? (
-                <div className="empty-note">No job links added yet — edit data/jobs.js.</div>
-              ) : (
-                jobLinks.map((job, i) => (
-                  <JobLinkCard key={job.title + job.company} job={job} index={i} />
-                ))
-              )}
-            </div>
-          </section>
-        )}
-
-        <section className="testimonials">
+        <section className="testimonials" id="reviews-section">
           <div className="group-head">
             <h2>What students say</h2>
             <span className="group-count">{testimonials.length} reviews</span>
@@ -413,20 +404,50 @@ export default function Page() {
           </div>
         </section>
 
-        <footer>
-          <div>Made for the community. Share the link, not the files.</div>
-          <a
-            className="handle"
-            href="https://www.instagram.com/qajobs_with_prakruti"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            @qajobs_with_prakruti
-          </a>
+        <footer className="site-footer">
+          <div className="footer-brand">
+            <div className="footer-name">{siteConfig.siteName}</div>
+            <div className="footer-tagline">{siteConfig.tagline}</div>
+          </div>
+          <div className="footer-links">
+            <button className="footer-link" onClick={() => onNav("downloads")}>
+              Downloads
+            </button>
+            <Link className="footer-link" href="/playwright-course">
+              Courses
+            </Link>
+            <button className="footer-link" onClick={() => onNav("reviews")}>
+              Reviews
+            </button>
+            <a
+              className="footer-link"
+              href="https://www.instagram.com/qajobs_with_prakruti"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+          </div>
+          <div className="footer-links">
+            <Link className="footer-link" href="/contact">
+              Contact Us
+            </Link>
+            <Link className="footer-link" href="/privacy-policy">
+              Privacy Policy
+            </Link>
+            <Link className="footer-link" href="/terms">
+              Terms &amp; Conditions
+            </Link>
+            <Link className="footer-link" href="/refund-policy">
+              Refund Policy
+            </Link>
+          </div>
+          <div className="footer-bottom">
+            © {new Date().getFullYear()} {siteConfig.siteName}. Made for the
+            community — share the link, not the files.
+          </div>
         </footer>
       </div>
-
-      <UpiModal item={upiItem} onClose={() => setUpiItem(null)} />
     </>
   );
 }
