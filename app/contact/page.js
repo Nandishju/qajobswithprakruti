@@ -43,8 +43,8 @@ export default function Contact() {
       <h2>Business details</h2>
       <p>
         {siteConfig.siteName} is operated as an individual business based in Bengaluru, India.
-        For payment or transaction-specific queries, please include your UPI transaction ID
-        when you contact us — it helps us resolve things faster.
+        For a paid course or resource, please mention which one you're asking about when you
+        message us — it helps us respond faster.
       </p>
     </div>
   );

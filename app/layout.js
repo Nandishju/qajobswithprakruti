@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Free & Paid Downloads — Resume, Jobs & Course Notes",
-  description: "PDF resources for job seekers and frontend course students.",
+  title: "SprintAI — by QA Jobs with Prakruti",
+  description: "Live, practical QA, automation & frontend courses — real projects, mock interviews, placement support.",
 };
 
 export default function RootLayout({ children }) {
