@@ -188,8 +188,24 @@ a {
   cursor: pointer;
   padding: 7px 10px;
   border-radius: 8px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
   display: none;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+.topnav-link svg,
+.topnav-cta svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.82;
+}
+.topnav-link:hover svg,
+.topnav-cta:hover svg {
+  transform: translateY(-1px) scale(1.08);
+  opacity: 1;
 }
 .topnav-link:hover {
   color: var(--text);
@@ -205,14 +221,18 @@ a {
   padding: 7px 14px;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 .topnav-cta:hover {
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(88, 166, 255, 0.22);
 }
 @media (min-width: 560px) {
   .topnav-link {
-    display: inline-block;
+    display: inline-flex;
   }
 }
 

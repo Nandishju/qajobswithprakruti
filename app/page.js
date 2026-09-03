@@ -276,7 +276,7 @@ const courseCards = [
     sub: "AI-integrated testing workflow — test cases, defects, and sprint practice.",
     meta: [
       { label: "Sessions", value: "4 Live" },
-      { label: "Price", value: "₹499" },
+      { label: "Price", value: "₹999" },
     ],
   },
 ];
