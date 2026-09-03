@@ -1,9 +1,9 @@
 // ---- FILL THESE IN WITH YOUR REAL DETAILS ----
 export const courseConfig = {
-  whatsappLink: "https://wa.me/91XXXXXXXXXX", // TODO: your real WhatsApp number, no + or spaces
-  whatsappNumber: "+91 XXXXX XXXXX", // TODO: display version
+  whatsappLink: "https://wa.me/918618752359", // TODO: your real WhatsApp number, no + or spaces
+  whatsappNumber: "+91 86187 52359", // TODO: display version
   instagramHandle: "qajobs_with_prakruti",
-  contactEmail: "yourname@example.com", // TODO
+  contactEmail: "qajobswithprakruti@gmail.com", // TODO
   batchStartDate: "TBA", // TODO: e.g. "23rd August 2026"
   seatsTotal: 20,
   seatsLeft: 20, // TODO: update as seats fill
@@ -12,7 +12,7 @@ export const courseConfig = {
   durationWeeks: 6,
   sessionsPerWeek: 1,
   sessionLength: "2 hours",
-  scheduleDay: "Every Saturday",
+  scheduleDay: "Every Friday & Saturday",
 };
 
 export const forYou = [
