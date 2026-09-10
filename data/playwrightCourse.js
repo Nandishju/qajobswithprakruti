@@ -1,18 +1,18 @@
 // ---- FILL THESE IN WITH YOUR REAL DETAILS ----
 export const courseConfig = {
-  whatsappLink: "https://wa.me/91XXXXXXXXXX", // TODO: your real WhatsApp number, no + or spaces
-  whatsappNumber: "+91 XXXXX XXXXX", // TODO: display version
+  whatsappLink: "https://wa.me/918618752359", // TODO: your real WhatsApp number, no + or spaces
+  whatsappNumber: "+91 86187 52359", // TODO: display version
   instagramHandle: "qajobs_with_prakruti",
-  contactEmail: "yourname@example.com", // TODO
+  contactEmail: "qajobswithprakruti@gmail.com", // TODO
   batchStartDate: "TBA", // TODO: e.g. "23rd August 2026"
   seatsTotal: 20,
   seatsLeft: 20, // TODO: update as seats fill
-  priceEarlyBird: "₹2,499",
+  priceEarlyBird: "₹2,999",
   priceRegular: "₹3,499",
-  durationWeeks: 6,
+  durationWeeks: 10,
   sessionsPerWeek: 1,
   sessionLength: "2 hours",
-  scheduleDay: "Every Saturday",
+  scheduleDay: "Every Friday and Saturday",
 };
 
 export const forYou = [
@@ -56,6 +56,6 @@ export const faqs = [
   { q: "Will I get recordings if I miss a class?", a: "Yes — every session is recorded and shared, so you can catch up anytime." },
   { q: "Is this useful for freshers with no automation experience?", a: "Yes. Everything is explained from scratch — you just need basic JavaScript comfort or willingness to learn alongside the course." },
   { q: "What do I get at the end?", a: "A complete real-world Playwright project for your resume, full source code and notes, and guidance on explaining your project in interviews." },
-  { q: "What are the timings?", a: "Every Saturday, 2 hours per session, for 6 weeks — live and online." },
+  { q: "What are the timings?", a: "Every Friday and Saturday, 2 hours per session, for 10 weeks — live and online." },
   { q: "How do I pay and enroll?", a: "Message on WhatsApp to confirm your seat, then complete payment via UPI. You'll get added to the batch WhatsApp group right after." },
 ];

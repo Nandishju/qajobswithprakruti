@@ -9,7 +9,7 @@ export const siteConfig = {
   brandSub: "by QA Jobs with Prakruti",
   tagline: "Live, practical courses in QA, automation, and frontend — taught by a working engineer.",
   contactEmail: "qajobswithprakruti@gmail.com", // Fill in your real support email
-  whatsappNumber: "91XXXXXXXXXX", // TODO: your real WhatsApp number, no + or spaces — used for the "Buy" CTA on paid items
+  whatsappNumber: "918618752359", // TODO: your real WhatsApp number, no + or spaces — used for the "Buy" CTA on paid items
   instagramHandle: "qajobs_with_prakruti",
   // Optional social-proof line under the hero, e.g. "🎓 500+ students helped so far".
   // Leave "" to hide it — only put a real number here, don't fabricate one.

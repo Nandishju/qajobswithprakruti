@@ -1,8 +1,8 @@
 // ---- FILL THESE IN WITH YOUR REAL DETAILS ----
 export const mqaConfig = {
   whatsappLink: "https://wa.me/918618752359?text=" + encodeURIComponent("I want to enroll in the Live Project — Real-Time Manual QA Project Experience"),
-  fee: "₹499",
-  sessions: "4 Live Sessions",
+  fee: "₹999",
+  sessions: "7 Live Sessions",
   timing: "Will Be Announced",
 };
 

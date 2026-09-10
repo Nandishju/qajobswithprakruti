@@ -27,20 +27,31 @@ export default function PlaywrightCoursePage() {
   return (
     <div className="pwc-page">
       <CourseCanvasBg />
-      <SiteHeader activePath="/playwright-course" whatsappLink={courseConfig.whatsappLink} ctaLabel="Ask a question" />
+      <SiteHeader
+        activePath="/playwright-course"
+        whatsappLink={courseConfig.whatsappLink}
+        ctaLabel="Ask a question"
+      />
 
       {/* Hero */}
       <section className="pwc-hero">
         <span className="pwc-badge">New Batch — Seats Filling Fast</span>
         <h1>
-          Master Playwright Automation <span className="pwc-accent">with JavaScript</span>
+          Master Playwright Automation{" "}
+          <span className="pwc-accent">with JavaScript</span>
         </h1>
         <p className="pwc-sub">
-          From zero to job-ready. Live coding every session, a real end-to-end project, and doubt
-          support — taught by a working frontend engineer who knows what interviewers actually ask.
+          From zero to job-ready. Live coding every session, a real end-to-end
+          project, and doubt support — taught by a working frontend engineer who
+          knows what interviewers actually ask.
         </p>
         <div className="pwc-hero-actions">
-          <a href={courseConfig.whatsappLink} className="pwc-btn-primary" target="_blank" rel="noreferrer">
+          <a
+            href={courseConfig.whatsappLink}
+            className="pwc-btn-primary"
+            target="_blank"
+            rel="noreferrer"
+          >
             <WhatsAppIcon /> Reserve Your Seat
           </a>
           <a href="#curriculum" className="pwc-btn-secondary">
@@ -93,7 +104,9 @@ export default function PlaywrightCoursePage() {
       {/* Highlights */}
       <section className="pwc-section pwc-section-soft">
         <h2>What You'll Learn</h2>
-        <p className="pwc-section-sub">A complete, practical curriculum — not just theory.</p>
+        <p className="pwc-section-sub">
+          A complete, practical curriculum — not just theory.
+        </p>
         <div className="pwc-highlights-grid">
           {highlights.map((h) => (
             <div className="pwc-highlight-card" key={h.title}>
@@ -108,7 +121,9 @@ export default function PlaywrightCoursePage() {
       {/* Roadmap */}
       <section className="pwc-section" id="curriculum">
         <h2>{courseConfig.durationWeeks}-Week Roadmap</h2>
-        <p className="pwc-section-sub">A clear week-by-week plan so you always know what's next.</p>
+        <p className="pwc-section-sub">
+          A clear week-by-week plan so you always know what's next.
+        </p>
         <div className="pwc-roadmap">
           {roadmap.map((w) => (
             <div className="pwc-roadmap-card" key={w.week}>
@@ -131,14 +146,21 @@ export default function PlaywrightCoursePage() {
       <section className="pwc-section pwc-section-soft">
         <h2>Your Instructor</h2>
         <div className="pwc-trainer-card">
-          <img src="/avatar.jpg" alt="Nandish J U" className="pwc-trainer-avatar" />
+          <img
+            src="/avatar.jpg"
+            alt="Prakruti"
+            className="pwc-trainer-avatar"
+          />
           <div>
-            <h3>Nandish J U</h3>
-            <p className="pwc-trainer-role">Senior Frontend Engineer · 8+ years experience</p>
+            <h3>Prakruti</h3>
+            <p className="pwc-trainer-role">Senior QA Engineer</p>
             <p>
-              Works on production banking-domain frontend systems day to day, and teaches automation
-              the way it's actually used on real teams — not just textbook syntax. Runs the
-              @{courseConfig.instagramHandle} community helping QA and frontend freshers break into tech.
+              A passionate QA professional with hands-on experience in
+              real-world banking-domain applications, specializing in Playwright
+              automation, API testing, and modern quality engineering practices.
+              Focuses on practical, project-based learning rather than textbook
+              concepts — helping aspiring QA engineers build job-ready skills
+              through live projects, automation, and interview preparation.
             </p>
           </div>
         </div>
@@ -148,24 +170,38 @@ export default function PlaywrightCoursePage() {
       <section className="pwc-section" id="pricing">
         <h2>Simple, Transparent Pricing</h2>
         <div className="pwc-price-card">
-          <div className="pwc-price-badge">Early Bird — First {courseConfig.seatsTotal} Seats</div>
+          <div className="pwc-price-badge">
+            Early Bird — First {courseConfig.seatsTotal} Seats
+          </div>
           <div className="pwc-price-row">
             <span className="pwc-price-now">{courseConfig.priceEarlyBird}</span>
             <span className="pwc-price-was">{courseConfig.priceRegular}</span>
           </div>
           <ul className="pwc-price-list">
-            <li>✓ {courseConfig.scheduleDay}, {courseConfig.sessionLength} live sessions</li>
-            <li>✓ Full {courseConfig.durationWeeks}-week curriculum, live coding every class</li>
+            <li>
+              ✓ {courseConfig.scheduleDay}, {courseConfig.sessionLength} live
+              sessions
+            </li>
+            <li>
+              ✓ Full {courseConfig.durationWeeks}-week curriculum, live coding
+              every class
+            </li>
             <li>✓ Real end-to-end Playwright project for your resume</li>
             <li>✓ Session recordings + complete notes and source code</li>
             <li>✓ WhatsApp doubt-support group</li>
             <li>✓ Interview questions & career guidance</li>
           </ul>
-          <a href={courseConfig.whatsappLink} className="pwc-btn-primary pwc-btn-block" target="_blank" rel="noreferrer">
+          <a
+            href={courseConfig.whatsappLink}
+            className="pwc-btn-primary pwc-btn-block"
+            target="_blank"
+            rel="noreferrer"
+          >
             <WhatsAppIcon /> Reserve Your Seat on WhatsApp
           </a>
           <p className="pwc-price-note">
-            {courseConfig.seatsLeft} of {courseConfig.seatsTotal} early-bird seats left · Batch starts {courseConfig.batchStartDate}
+            {courseConfig.seatsLeft} of {courseConfig.seatsTotal} early-bird
+            seats left · Batch starts {courseConfig.batchStartDate}
           </p>
         </div>
       </section>
@@ -176,7 +212,10 @@ export default function PlaywrightCoursePage() {
         <div className="pwc-faq-list">
           {faqs.map((f, idx) => (
             <div className="pwc-faq-item" key={f.q}>
-              <button className="pwc-faq-q" onClick={() => setOpenFaq(openFaq === idx ? null : idx)}>
+              <button
+                className="pwc-faq-q"
+                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+              >
                 {f.q}
                 <span>{openFaq === idx ? "−" : "+"}</span>
               </button>
@@ -189,7 +228,12 @@ export default function PlaywrightCoursePage() {
       {/* Final CTA */}
       <section className="pwc-final-cta">
         <h2>Seats are limited to keep this batch hands-on.</h2>
-        <a href={courseConfig.whatsappLink} className="pwc-btn-primary" target="_blank" rel="noreferrer">
+        <a
+          href={courseConfig.whatsappLink}
+          className="pwc-btn-primary"
+          target="_blank"
+          rel="noreferrer"
+        >
           <WhatsAppIcon /> Message on WhatsApp to Enroll
         </a>
       </section>

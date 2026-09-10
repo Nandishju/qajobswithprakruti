@@ -10,7 +10,7 @@ export const testimonials = [
   },
   {
     quote:
-      "I've seen real-time projects for just ₹499 for the first time in my life. People like you are a true gem, making this affordable for everyone.",
+      "I've seen real-time projects for just ₹999 for the first time in my life. People like you are a true gem, making this affordable for everyone.",
     name: "QA course student",
     context: "Live Project batch",
   },

@@ -218,6 +218,44 @@ function ArrowIcon() {
   );
 }
 
+function NavIcon({ type }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.8",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  };
+
+  const icons = {
+    courses: (<>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+      <path d="M4 5.5v15" />
+      <path d="M8 7h8M8 11h6" />
+    </>),
+    downloads: (<>
+      <path d="M12 3v11" />
+      <path d="m8 10 4 4 4-4" />
+      <path d="M5 20h14" />
+    </>),
+    reviews: (<>
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />
+    </>),
+    contact: (<>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>),
+    instagram: (<>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </>),
+  };
+
+  return <svg {...common} aria-hidden="true">{icons[type]}</svg>;
+}
+
 function Section({ id, title, items }) {
   return (
     <section className="group" data-cat={id}>
@@ -251,8 +289,8 @@ const courseCards = [
     title: "Playwright with JavaScript",
     sub: "Live project automation course, from zero to a job-ready portfolio.",
     meta: [
-      { label: "Duration", value: "6 weeks" },
-      { label: "Price", value: "₹2,499" },
+      { label: "Sessions", value: "10 Live Sessions" },
+      { label: "Price", value: "₹2,999" },
     ],
   },
   {
@@ -263,7 +301,7 @@ const courseCards = [
     title: "API Testing Live Course",
     sub: "Postman to advanced — request chaining, auth, and a real API project.",
     meta: [
-      { label: "Sessions", value: "Live" },
+      { label: "Sessions", value: "5 Live Sessions" },
       { label: "Price", value: "₹1,299" },
     ],
   },
@@ -275,8 +313,8 @@ const courseCards = [
     title: "Real-Time Manual QA Project",
     sub: "AI-integrated testing workflow — test cases, defects, and sprint practice.",
     meta: [
-      { label: "Sessions", value: "4 Live" },
-      { label: "Price", value: "₹499" },
+      { label: "Sessions", value: "7 Live Sessions" },
+      { label: "Price", value: "₹999" },
     ],
   },
 ];
@@ -356,17 +394,26 @@ function TopNav({ onNav }) {
         </span>
       </div>
       <div className="topnav-links">
-        <button className="topnav-link" onClick={() => onNav("courses")}>Courses</button>
-        <button className="topnav-link" onClick={() => onNav("downloads")}>Downloads</button>
-        <button className="topnav-link" onClick={() => onNav("reviews")}>Reviews</button>
-        <Link className="topnav-link" href="/contact">Contact Us</Link>
+        <button className="topnav-link" onClick={() => onNav("courses")}>
+          <span>Courses</span>
+        </button>
+        {/* <button className="topnav-link" onClick={() => onNav("downloads")}>
+          <span>Downloads</span>
+        </button> */}
+        <button className="topnav-link" onClick={() => onNav("reviews")}>
+          <span>Reviews</span>
+        </button>
+        <Link className="topnav-link" href="/contact">
+          <span>Contact Us</span>
+        </Link>
         <a
           className="topnav-cta"
           href="https://www.instagram.com/qajobs_with_prakruti"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Instagram
+          {/* <NavIcon type="instagram" /> */}
+          <span>Instagram</span>
         </a>
       </div>
     </nav>
@@ -584,7 +631,7 @@ export default function Page() {
         <header className="hero">
           <ParticleCanvas />
           <div className="eyebrow">
-            🎓 Live, practical courses · QA · Automation · Frontend
+            🎓 Live, practical courses · QA · Automation
           </div>
           <h1>
             Learn by building — <span>live courses</span>, real projects, real interviews.
